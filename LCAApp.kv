@@ -1,0 +1,438 @@
+#: import dp kivy.metrics.dp
+#: import Window kivy.core.window.Window
+
+# --- Shared styles ---
+
+<FieldLabel@Label>:
+    color: 0.1, 0.2, 0.25, 1
+    font_size: '14sp'
+    text_size: self.size
+    valign: 'middle'
+
+<SectionHeader@Label>:
+    color: 0.08, 0.1, 0.12, 1
+    font_size: '16sp'
+    bold: True
+    size_hint_y: None
+    height: dp(24)
+
+<ModernSpinner@Spinner>:
+    size_hint_y: None
+    height: dp(52)
+    background_color: 1, 1, 1, 1
+    color: 0, 0, 0, 1
+    font_size: '16sp'
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [12]
+        Color:
+            rgba: (0, 0, 0, 0.16)
+        Line:
+            width: 1
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 12)
+
+<ModernSpinnerBare@Spinner>:
+    size_hint_y: None
+    height: dp(52)
+    background_color: 0, 0, 0, 0
+    color: 0, 0, 0, 1
+    font_size: '16sp'
+
+<SelectField@BoxLayout>:
+    # composite select field with icon, spinner and chevron
+    icon: ''
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: dp(52)
+    spacing: dp(10)
+    padding: dp(12), 0
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [12]
+        Color:
+            rgba: 0, 0, 0, 0.12
+        Line:
+            width: 1
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 12)
+    Label:
+        text: root.icon
+        size_hint_x: None
+        width: dp(24)
+        font_size: '18sp'
+        color: 0.12, 0.14, 0.16, 1
+        halign: 'center'
+        valign: 'middle'
+        text_size: self.size
+    Widget:
+        size_hint_x: 0
+    Label:
+        text: '▾'
+        size_hint_x: None
+        width: dp(24)
+        color: 0.12, 0.14, 0.16, 1
+        halign: 'center'
+        valign: 'middle'
+        text_size: self.size
+
+<ModernTextInput@TextInput>:
+    multiline: False
+    size_hint_y: None
+    height: dp(52)
+    input_filter: None
+    background_normal: ''
+    background_active: ''
+    background_color: 1, 1, 1, 1
+    foreground_color: 0, 0, 0, 1
+    cursor_color: 0, 0, 0, 1
+    padding: dp(12), dp(12)
+    hint_text_color: 0.15, 0.15, 0.15, 1
+
+<PrimaryButton@Button>:
+    background_normal: ''
+    color: 1, 1, 1, 1
+    font_size: '18sp'
+    bold: True
+    size_hint_y: None
+    height: dp(52)
+    background_color: (0.2, 0.7, 0.5, 0.35) if self.disabled else ((0.16, 0.54, 0.40, 1) if self.state=='down' else (0.18, 0.62, 0.46, 1))
+    canvas.before:
+        Color:
+            rgba: self.background_color
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [12]
+
+<CompareScreenLabel@Label>:
+    color: 0.1, 0.2, 0.25, 1
+    font_size: '16sp'
+    halign: 'left'
+    valign: 'middle'
+    text_size: self.width, None
+
+<ResultsValue@CompareScreenLabel>:
+    size_hint_y: None
+    height: self.texture_size[1] + dp(12)
+
+<ResultsHint@CompareScreenLabel>:
+    font_size: '13sp'
+    color: 0.15, 0.15, 0.15, 1
+    size_hint_y: None
+    height: self.texture_size[1] + dp(12)
+
+<Card@BoxLayout>:
+    orientation: 'vertical'
+    padding: dp(12)
+    spacing: dp(8)
+    size_hint_y: None
+    height: self.minimum_height
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [12]
+        Color:
+            rgba: 0, 0, 0, 0.08
+        Line:
+            width: 1
+            rounded_rectangle: (self.x, self.y, self.width, self.height, 12)
+
+BoxLayout:
+    id: app_root
+    orientation: 'vertical'
+    canvas.before:
+        Color:
+            rgba: 0.97, 0.98, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    # Header with big logo at the very top
+    BoxLayout:
+        id: top_bar
+        size_hint_y: None
+        height: dp(72)
+        padding: dp(16), dp(8)
+        spacing: dp(16)
+        canvas.before:
+            Color:
+                rgba: 1, 1, 1, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+            Color:
+                rgba: 0, 0, 0, 0.08
+            Line:
+                width: 1
+                points: [self.x, self.y, self.right, self.y]
+        Image:
+            id: top_logo
+            source: 'assets/logo.png'
+            size_hint: None, None
+            width: dp(180)
+            height: dp(48)
+            allow_stretch: True
+            keep_ratio: True
+        Label:
+            text: 'Sukurta VILNIUS TECH'
+            font_size: '14sp'
+            color: 0.12, 0.14, 0.16, 1
+            valign: 'middle'
+            halign: 'left'
+            text_size: self.size
+    RootWidget:
+        id: sm
+        MaterialSelectionScreen:
+        CompareScreen:
+
+<MaterialSelectionScreen>:
+    name: 'select'
+    ScrollView:
+        do_scroll_x: False
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            padding: dp(24)
+            spacing: dp(16)
+            pos_hint: {"center_x": 0.5}
+            canvas.before:
+                Color:
+                    rgba: 0.97, 0.98, 0.98, 1
+                Rectangle:
+                    pos: self.pos
+                    size: self.size
+
+            Label:
+                text: "LCA įrankis moksleiviams"
+                font_size: '22sp'
+                bold: True
+                size_hint_y: None
+                height: dp(36)
+                color: 0.1, 0.2, 0.25, 1
+                halign: 'center'
+                text_size: self.size
+
+            BoxLayout:
+                id: two_col
+                orientation: 'vertical' if Window.width < dp(700) else 'horizontal'
+                spacing: dp(16)
+                size_hint_y: None
+                height: (col_left.height + dp(16) + col_right.height) if Window.width < dp(700) else (col_left.height if col_left.height > col_right.height else col_right.height)
+                Card:
+                    id: col_left
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: self.minimum_height
+                    size_hint_x: 1 if Window.width < dp(700) else .5
+                    SectionHeader:
+                        text: 'Medžiaga'
+                    ModernSpinner:
+                        id: material_spinner
+                        text: 'Pasirinkite medžiagą'
+                Card:
+                    id: col_right
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: self.minimum_height
+                    size_hint_x: 1 if Window.width < dp(700) else .5
+                    SectionHeader:
+                        text: 'Logistika'
+                    FieldLabel:
+                        text: 'Kilmės šalis'
+                    ModernSpinner:
+                        id: input_location
+                        text: 'Pasirinkite kilmės šalį'
+                        values: ['Kinija', 'Vokietija', 'Lietuva', 'Kita…']
+                    BoxLayout:
+                        size_hint_y: None
+                        height: dp(52) if input_location.text == 'Kita…' else 0
+                        opacity: 1 if input_location.text == 'Kita…' else 0
+                        spacing: dp(8)
+                        ModernTextInput:
+                            id: custom_location
+                            hint_text: 'Kita vieta (pvz., Varšuva, Lenkija)'
+                            disabled: False if input_location.text == 'Kita…' else True
+                        Widget:
+                    FieldLabel:
+                        text: 'Transporto būdas'
+                    ModernSpinner:
+                        id: transport_mode
+                        text: 'Sunkvežimis'
+                        values: ['Sunkvežimis', 'Geležinkelis', 'Laivas', 'Lėktuvas']
+                    FieldLabel:
+                        text: 'Atliekų tvarkymas'
+                    ModernSpinner:
+                        id: waste_treatment
+                        text: 'Mišrus (pagal perdirbamumą)'
+                        values: ['Mišrus (pagal perdirbamumą)', 'Sąvartynas', 'Deginimas (EfW)', 'Perdirbimas']
+
+            Card:
+                SectionHeader:
+                    text: 'Kiekis'
+                FieldLabel:
+                    text: 'Plotas'
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(52)
+                    spacing: dp(8)
+                    ModernTextInput:
+                        id: input_mass
+                        hint_text: 'Plotas'
+                        input_filter: 'float'
+                    Label:
+                        size_hint_x: None
+                        width: dp(40)
+                        text: 'm²'
+                        color: 0.1, 0.2, 0.25, 1
+                        valign: 'middle'
+                        halign: 'center'
+                        text_size: self.size
+                FieldLabel:
+                    text: 'Saulės energijos efektyvumas'
+                BoxLayout:
+                    size_hint_y: None
+                    height: dp(52)
+                    spacing: dp(8)
+                    ModernTextInput:
+                        id: input_efficiency
+                        hint_text: 'Efektyvumas'
+                        input_filter: 'float'
+                    Label:
+                        size_hint_x: None
+                        width: dp(40)
+                        text: '%'
+                        color: 0.1, 0.2, 0.25, 1
+                        valign: 'middle'
+                        halign: 'center'
+                        text_size: self.size
+
+            PrimaryButton:
+                text: 'Skaičiuoti'
+                disabled: not root.form_valid
+                on_release: app.root.ids.sm.current = 'compare'
+
+<CompareScreen>:
+    name: 'compare'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(16)
+        spacing: dp(12)
+        canvas.before:
+            Color:
+                rgba: 0.97, 0.98, 0.98, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+        Label:
+            text: "Rezultatai"
+            font_size: '24sp'
+            bold: True
+            size_hint_y: None
+            height: dp(40)
+            color: 0.1, 0.2, 0.25, 1
+            halign: 'center'
+            text_size: self.size
+
+        # Didelis skaičiaus blokas
+        BoxLayout:
+            id: total_card
+            orientation: 'vertical'
+            padding: dp(14)
+            spacing: dp(4)
+            size_hint_y: None
+            height: self.minimum_height
+            canvas.before:
+                Color:
+                    rgba: 1, 1, 1, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [14]
+                Color:
+                    rgba: 0, 0, 0, 0.08
+                Line:
+                    width: 1
+                    rounded_rectangle: (self.x, self.y, self.width, self.height, 14)
+            Label:
+                text: 'Išmetimai iš viso'
+                color: 0.12, 0.14, 0.16, 1
+                font_size: '14sp'
+                size_hint_y: None
+                height: dp(20)
+                halign: 'left'
+                text_size: self.size
+            Label:
+                id: total_value
+                text: '—'
+                font_size: '32sp'
+                bold: True
+                color: 0.08, 0.09, 0.1, 1
+                size_hint_y: None
+                height: dp(40)
+                halign: 'left'
+                text_size: self.size
+
+        # Dedicated slot for the diagram (filled from Python)
+        BoxLayout:
+            id: diagram_slot
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            pos_hint: {'center_x': 0.5}  # Center the diagram horizontally
+        ScrollView:
+            bar_width: dp(20)
+            bar_color: 0.3, 0.3, 0.3, 1
+            bar_inactive_color: 0.6, 0.6, 0.6, 0.5
+            effect_cls: "ScrollEffect"
+            scroll_type: ['bars', 'content']
+            do_scroll_x: False
+            do_scroll_y: True
+            always_overscroll: False
+            bar_pos_y: 'right'
+            size_hint_y: 0.4
+            GridLayout:
+                id: results_container
+                cols: 1
+                size_hint_y: None
+                row_default_height: dp(40)
+                row_force_default: True
+                spacing: dp(5)
+                height: self.minimum_height
+                padding: dp(15), dp(10)
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [8]
+                    Color:
+                        rgba: 0, 0, 0, 0.1
+                    Line:
+                        width: 1
+                        rounded_rectangle: (self.x, self.y, self.width, self.height, 8)
+
+        CompareScreenLabel:
+            id: info_label
+            text: ''
+            size_hint_y: None
+            height: self.texture_size[1] + dp(12)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(12)
+            PrimaryButton:
+                text: 'Redaguoti įvestis'
+                on_release: app.root.ids.sm.current = 'select'

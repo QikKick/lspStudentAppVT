@@ -1,0 +1,148 @@
+
+
+{
+  "Silicis": {
+    "physical_properties": {
+      "density_g_cm3": 2.33,
+      "melting_point_C": 1414,
+      "bandgap_eV": 1.12,
+      "absorption_coefficient_cm-1": 2000,
+      "thermal_conductivity_W_mK": 149
+    },
+    "chemical_properties": {
+      "purity_percent": 99.9999,
+      "dopants": ["B", "P"],
+      "corrosion_resistance_index": 8
+    },
+    "availability": {
+      "global_reserve_tonnes": 2000000,
+      "annual_production_tonnes": 750000,
+      "reserve_to_production_ratio_years": 2666.67,
+      "average_price_eur_per_kg": 1.20
+    },
+    "recyclability": {
+      "score": 0.9,
+      "recycling_energy_MJ_per_kg": 50,
+      "sorting_efficiency_percent": 95,
+      "method": "mechanical",
+      "notes": "Ingot crushing and remelting"
+    },
+    "environmental_impact": {
+      "CO2_kg_per_kWh": 35,
+      "energy_MJ_per_m2": 600,
+      "water_L_per_m2": 500,
+      "land_use_m2_per_kWh": 0.02,
+      "toxicity_index": 1,
+      "human_toxicity_CTUh": 0.0001,
+      "eutrophication_kg_PO4e": 0.00005
+    }
+  },
+  "Perovskitas": {
+    "physical_properties": {
+      "density_g_cm3": 4.16,
+      "melting_point_C": 300,
+      "bandgap_eV": 1.55,
+      "absorption_coefficient_cm-1": 15000,
+      "thermal_conductivity_W_mK": 0.5
+    },
+    "chemical_properties": {
+      "purity_percent": 99.9,
+      "dopants": [],
+      "corrosion_resistance_index": 5
+    },
+    "availability": {
+      "global_reserve_tonnes": 50000,
+      "annual_production_tonnes": 200,
+      "reserve_to_production_ratio_years": 250,
+      "average_price_eur_per_kg": 10.00
+    },
+    "recyclability": {
+      "score": 0.6,
+      "recycling_energy_MJ_per_kg": 80,
+      "sorting_efficiency_percent": 70,
+      "method": "chemical",
+      "notes": "Recycling processes under development"
+    },
+    "environmental_impact": {
+      "CO2_kg_per_kWh": 20,
+      "energy_MJ_per_m2": 400,
+      "water_L_per_m2": 300,
+      "land_use_m2_per_kWh": 0.015,
+      "toxicity_index": 3,
+      "human_toxicity_CTUh": 0.001,
+      "eutrophication_kg_PO4e": 0.0001
+    }
+  },
+  "CdTe": {
+    "physical_properties": {
+      "density_g_cm3": 6.2,
+      "melting_point_C": 1041,
+      "bandgap_eV": 1.45,
+      "absorption_coefficient_cm-1": 10000,
+      "thermal_conductivity_W_mK": 6.0
+    },
+    "chemical_properties": {
+      "purity_percent": 99.99,
+      "dopants": [],
+      "corrosion_resistance_index": 6
+    },
+    "availability": {
+      "global_reserve_tonnes": 100000,
+      "annual_production_tonnes": 5000,
+      "reserve_to_production_ratio_years": 20,
+      "average_price_eur_per_kg": 15.00
+    },
+    "recyclability": {
+      "score": 0.7,
+      "recycling_energy_MJ_per_kg": 60,
+      "sorting_efficiency_percent": 85,
+      "method": "chemical",
+      "notes": "Recycled via solvolysis"
+    },
+    "environmental_impact": {
+      "CO2_kg_per_kWh": 25,
+      "energy_MJ_per_m2": 500,
+      "water_L_per_m2": 400,
+      "land_use_m2_per_kWh": 0.018,
+      "toxicity_index": 5,
+      "human_toxicity_CTUh": 0.0005,
+      "eutrophication_kg_PO4e": 0.00007
+    }
+  },
+  "CIGS": {
+    "physical_properties": {
+      "density_g_cm3": 5.7,
+      "melting_point_C": 850,
+      "bandgap_eV": 1.15,
+      "absorption_coefficient_cm-1": 12000,
+      "thermal_conductivity_W_mK": 3.5
+    },
+    "chemical_properties": {
+      "purity_percent": 99.9,
+      "dopants": [],
+      "corrosion_resistance_index": 7
+    },
+    "availability": {
+      "global_reserve_tonnes": 80000,
+      "annual_production_tonnes": 1000,
+      "reserve_to_production_ratio_years": 80,
+      "average_price_eur_per_kg": 20.00
+    },
+    "recyclability": {
+      "score": 0.65,
+      "recycling_energy_MJ_per_kg": 70,
+      "sorting_efficiency_percent": 80,
+      "method": "mechanical and chemical",
+      "notes": "Complex separation required"
+    },
+    "environmental_impact": {
+      "CO2_kg_per_kWh": 30,
+      "energy_MJ_per_m2": 550,
+      "water_L_per_m2": 450,
+      "land_use_m2_per_kWh": 0.02,
+      "toxicity_index": 4,
+      "human_toxicity_CTUh": 0.0003,
+      "eutrophication_kg_PO4e": 0.00008
+    }
+  }
+}

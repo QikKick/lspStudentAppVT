@@ -12,17 +12,64 @@ License: Educational Use
 
 from __future__ import annotations
 
-import json
+import json, os, sys
 import math
 import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 
+import os, sys
+os.environ.setdefault("KIVY_NO_ARGS", "1")   # stop Kivy from parsing argv
+os.environ.setdefault("KIVY_GL_BACKEND", "sdl2")
+os.environ.setdefault("KIVY_LOG_LEVEL", "info")  # avoid TRACE spam
+
+def resource_path(*parts):
+    base = getattr(sys, "_MEIPASS", os.path.abspath(os.path.dirname(__file__)))
+    return os.path.join(base, *parts)
+
+
+
+def install_dependencies():
+    import importlib
+    # In a frozen EXE: never try to pip-install
+    if getattr(sys, "frozen", False):
+        try:
+            importlib.import_module("kivy")
+        except ImportError:
+            raise RuntimeError("Kivy missing in build. Rebuild the EXE including Kivy.")
+        return
+    # (Optional) in script mode you can auto-install, or just skip entirely
+    # I recommend skipping to avoid surprises.
+
+
+def app_main():
+    # Import Kivy ONLY inside this function
+    import os, sys
+    from kivy.app import App
+    from kivy.lang import Builder
+    from kivy.uix.screenmanager import ScreenManager
+    # from kivy.core.window import Window  # ok to use here
+    # Window.size = (1800, 1080)
+
+    # Frozen-safe asset paths
+    BASE_DIR = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    kv_path   = os.path.join(BASE_DIR, "LCAApp.kv")
+    data_path = os.path.join(BASE_DIR, "data", "materials.json")
+
+    class Root(ScreenManager):
+        pass
+
+    class LCAApp(App):
+        def build(self):
+            return Builder.load_file(resource_path("LCAApp.kv"))
+
+    LCAApp().run()
+
 from kivy.app import App
 from kivy.clock import Clock
 from kivy.core.text import Label as CoreLabel
-from kivy.core.window import Window
+
 from kivy.factory import Factory
 from kivy.graphics import Color, Line, Rectangle
 from kivy.lang import Builder
@@ -30,8 +77,7 @@ from kivy.properties import BooleanProperty
 from kivy.uix.screenmanager import Screen, ScreenManager
 from kivy.uix.stencilview import StencilView
 
-# Application Configuration
-Window.size = (1800, 1080)
+
 
 # Application Constants
 class Config:
@@ -115,7 +161,7 @@ def get_materials():
     """
     global _materials_cache
     if _materials_cache is None:
-        with open('data/materials.json', 'r') as f:
+        with open(resource_path("data", "materials.json"), "r", encoding="utf-8") as f:
             _materials_cache = json.load(f)
     return _materials_cache
 
@@ -834,7 +880,7 @@ class LCAApp(App):
     - Automatically handles window creation and event loop
     - Provides entry point for the entire application
     """
-    kv_file = 'LCAApp.kv'
+    #kv_file = 'LCAApp.kv'
 
     def build(self):
         """
@@ -899,5 +945,11 @@ def calc_waste_emissions_cat5(waste_material_mass_kg: float, recycle_rate: float
         return ef * waste_material_mass_kg
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    install_dependencies()  # no-op when frozen
+
+    from kivy.core.window import Window
+    Window.size = (1800, 1080)
+
     LCAApp().run()
+
